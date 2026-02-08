@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Your Gift</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+    
+        .gift-container {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gift-container:hover {
+            transform: scale(1.1);
+        }
+
+        .box {
+            font-size: 100px;
+            filter: drop-shadow(0 0 20px #ff4d6d);
+        }
+
+        
+        #message {
+            display: none;
+            text-align: center;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 3rem;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+        }
+
+        .confetti {
+            position: absolute;
+            font-size: 20px;
+            animation: shoot 2s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shoot {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+
+        #instruction {
+            margin-top: 20px;
+            color: #888;
+            letter-spacing: 2px;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="giftArea" class="gift-container" onclick="openGift()">
+        <div class="box">🎁</div>
+        <div id="instruction">TAP TO OPEN</div>
+    </div>
+
+    <div id="message">
+        <h1>Warning:Sweet & Cute Girl Detected!❤️</h1>
+        <p style="font-size: 1.5rem;">System Error:You R My Home Page,Where My Everything Begins & Ends!</p>
+        <button onclick="location.reload()" style="background: none; border: 1px solid #ff4d6d; color: #ff4d6d; padding: 10px 20px; cursor: pointer; border-radius: 20px; margin-top: 20px;">Replay Magic</button>
+    </div>
+
+    <script>
+        function openGift() {
+            
+            document.getElementById('giftArea').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+
+            
+            for (let i = 0; i < 50; i++) {
+                createParticle();
+            }
+        }
+
+        function createParticle() {
+            const p = document.createElement('div');
+            p.classList.add('confetti');
+            const icons = ['❤️', '✨', '💖', '🌸'];
+            p.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            
+            // Random direction
+            const x = (Math.random() - 0.5) * 600 + 'px';
+            const y = (Math.random() - 0.5) * 600 + 'px';
+            p.style.setProperty('--x', x);
+            p.style.setProperty('--y', y);
+            
+            p.style.left = '50%';
+            p.style.top = '50%';
+            
+            document.body.appendChild(p);
+            
+            setTimeout(() => p.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
